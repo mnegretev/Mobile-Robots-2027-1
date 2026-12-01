@@ -26,7 +26,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
-            'obj_recognizer_solved = obj_recognizer.obj_recognizer_solved:main'
+            'obj_recognizer_solved = obj_recognizer.obj_recognizer:main'
         ],
     },
 )

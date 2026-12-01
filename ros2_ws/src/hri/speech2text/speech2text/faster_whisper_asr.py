@@ -13,7 +13,7 @@ from std_msgs.msg import String
 CHUNK = 1024
 FORMAT = pyaudio.paInt16
 CHANNELS = 2
-RATE = 44100
+RATE = 16000
 RECORD_SECONDS = 5
 WAVE_OUTPUT_FILENAME = "/dev/shm/recorder_audio.wav"
 
@@ -22,7 +22,7 @@ class FasterWhisperNode(Node):
         super().__init__("faster_whisper_node")
         self.get_logger().info("INITIALIZING FASTER WHISPER NODE")
         self.model_size = "small"
-        self.pwr_threshold = 0.05
+        self.pwr_threshold = 0.0008
         self.pub_recognized = self.create_publisher(String, '/sp_rec/recognized', 1)
 
     def spin(self):
@@ -31,14 +31,27 @@ class FasterWhisperNode(Node):
         self.get_logger().info("Whisper model created ")
         self.get_logger().info("Creating pyaudio stream... " + self.model_size)
         p = pyaudio.PyAudio()
-        stream = p.open(format=FORMAT, channels=CHANNELS, rate=RATE, input=True, frames_per_buffer=CHUNK)
+        stream = p.open(format=FORMAT, channels=CHANNELS, rate=RATE, input=True, input_device_index=9, frames_per_buffer=CHUNK)
         while rclpy.ok():
             frames = []
             
+            stream.stop_stream()
+            try:
+                import sys, termios
+                termios.tcflush(sys.stdin, termios.TCIFLUSH)
+            except Exception:
+                pass
+            print("\n========================================", flush=True)
+            print(">>> Presiona ENTER para hablar...", flush=True)
+            try:
+                input()
+            except (EOFError, KeyboardInterrupt):
+                break
+            stream.start_stream()
             self.get_logger().info("Waiting for audio with enough power")
             pwr = 0.0;
             while pwr < self.pwr_threshold and rclpy.ok():
-                data = stream.read(CHUNK)
+                data = stream.read(CHUNK, exception_on_overflow=False)
                 arr = numpy.frombuffer(data, dtype=numpy.int16)/32768.0
                 pwr = numpy.mean(arr**2)
 
@@ -46,7 +59,7 @@ class FasterWhisperNode(Node):
             no_audio_counter = 0
             frames.append(data)
             while no_audio_counter < 20 and rclpy.ok():
-                data = stream.read(CHUNK)
+                data = stream.read(CHUNK, exception_on_overflow=False)
                 frames.append(data)
                 arr = numpy.frombuffer(data, dtype=numpy.int16)/32768.0
                 pwr = numpy.mean(arr**2)
