@@ -30,7 +30,8 @@ setup(
     entry_points={
         'console_scripts': [
             'ros_basics_solved = navig_utils.ros_basics_solved:main',
-            'ros_basics = navig_utils.ros_basics:main'
+            'ros_basics = navig_utils.ros_basics:main',
+            'room_labels = navig_utils.labels:main',
         ],
     },
 )

@@ -22,7 +22,7 @@ class FasterWhisperNode(Node):
         super().__init__("faster_whisper_node")
         self.get_logger().info("INITIALIZING FASTER WHISPER NODE")
         self.model_size = "small"
-        self.pwr_threshold = 0.05
+        self.pwr_threshold = 0.4
         self.pub_recognized = self.create_publisher(String, '/sp_rec/recognized', 1)
 
     def spin(self):
@@ -32,6 +32,9 @@ class FasterWhisperNode(Node):
         self.get_logger().info("Creating pyaudio stream... " + self.model_size)
         p = pyaudio.PyAudio()
         stream = p.open(format=FORMAT, channels=CHANNELS, rate=RATE, input=True, frames_per_buffer=CHUNK)
+
+        self.get_logger().info("Probando captura de audio durante 5 segundos...")
+
         while rclpy.ok():
             frames = []
             
@@ -45,7 +48,7 @@ class FasterWhisperNode(Node):
             self.get_logger().info("Audio detected. Starting to record...")
             no_audio_counter = 0
             frames.append(data)
-            while no_audio_counter < 20 and rclpy.ok():
+            while no_audio_counter < 40 and rclpy.ok():
                 data = stream.read(CHUNK)
                 frames.append(data)
                 arr = numpy.frombuffer(data, dtype=numpy.int16)/32768.0
@@ -88,3 +91,42 @@ def main(args=None):
     
 if __name__ == '__main__':
     main()
+
+# import pyaudio
+# import numpy as np #Probando la captura de audio con pyaudio y calculando RMS, min, max y desviación estándar
+
+# p = pyaudio.PyAudio()
+
+# devices = [1, 3, 4]
+
+# for device_id in devices:
+#     print(f"\nProbando dispositivo {device_id}")
+
+#     stream = p.open(
+#         format=pyaudio.paInt16,
+#         channels=1,
+#         rate=44100,
+#         input=True,
+#         input_device_index=device_id,
+#         frames_per_buffer=1024
+#     )
+
+#     print("Habla durante unos segundos...")
+
+#     for i in range(100):
+#         data = stream.read(1024, exception_on_overflow=False)
+#         audio = np.frombuffer(data, dtype=np.int16)
+
+#         rms = np.sqrt(np.mean((audio / 32768.0) ** 2))
+
+#         print(
+#             f"RMS: {rms:.4f} | "
+#             f"Min: {audio.min()} | "
+#             f"Max: {audio.max()} | "
+#             f"Desviación: {audio.std():.2f}"
+#         )
+
+#     stream.stop_stream()
+#     stream.close()
+
+# p.terminate()
