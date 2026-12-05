@@ -1,0 +1,29 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+h2{position:absolute;left:120px;top:80px;font-family:'Inter Display';font-weight:800;font-size:64px}
+.s{position:absolute;left:120px;top:170px;font-size:30px;color:#9fb0d2}
+.box{position:absolute;background:#16223a;border:2px solid #2a3b5e;border-radius:22px;padding:24px 28px;font-size:28px;line-height:1.3}
+.box b{display:block;font-size:34px;margin-bottom:6px;color:#fff}
+.box .mono{font-size:21px;color:#8ea3c9}
+.core{border-color:#ffb020;background:#1d2a45}
+.core b{color:#ffb020}
+svg{position:absolute;inset:0}
+</style></head><body><div class="grid"></div>
+<h2>Arquitectura</h2><div class="s">Del micrófono al robot y de regreso a la bocina</div>
+<svg width="1920" height="1080"><defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="16" refY="9" orient="auto"><path d="M0,0 L18,9 L0,18 z" fill="#7f93b8"/></marker></defs>
+<g stroke="#7f93b8" stroke-width="4" fill="none">
+<path d="M420 400 H596" marker-end="url(#a)"/>
+<path d="M855 492 V606" marker-end="url(#a)"/>
+<path d="M600 742 H424" marker-end="url(#a)"/>
+<path d="M1110 390 H1165"/><path d="M1165 210 V800"/>
+<path d="M1165 210 H1216" marker-end="url(#a)"/><path d="M1165 412 H1216" marker-end="url(#a)"/>
+<path d="M1165 602 H1216" marker-end="url(#a)"/><path d="M1165 800 H1216" marker-end="url(#a)"/>
+</g></svg>
+<div class="box" style="left:120px;top:300px;width:300px"><b>🎙 Whisper</b>faster-whisper, español<div class="mono">/sp_rec/recognized</div></div>
+<div class="box" style="left:120px;top:660px;width:300px"><b>🔊 Piper</b>voz es_MX<div class="mono">/tts_query</div></div>
+<div class="box core" style="left:600px;top:290px;width:510px"><b>voice_commander</b>Intérprete por reglas en español<br>+ Ollama (llama3) opcional<div class="mono">nlu.py · knowledge.yaml</div></div>
+<div class="box" style="left:600px;top:610px;width:510px"><b>Respuesta hablada</b>Confirma, informa el resultado o explica por qué no puede</div>
+<div class="box" style="left:1220px;top:110px;width:560px"><b>Navegar</b>A* + suavizado + pure pursuit + AMCL<div class="mono">/path_planning/plan_path · /goal_pose</div></div>
+<div class="box" style="left:1220px;top:330px;width:560px"><b>Reconocer objetos</b>YOLO + nube de puntos<div class="mono">/vision/recognize_object(s)</div></div>
+<div class="box" style="left:1220px;top:520px;width:560px"><b>Mover el manipulador</b>IK Newton-Raphson, xArm6<div class="mono">/manipulation/ik_pose2pose</div></div>
+<div class="box" style="left:1220px;top:730px;width:560px"><b>Contestar preguntas</b>Base de conocimiento, TF y estado</div>
+</body></html>

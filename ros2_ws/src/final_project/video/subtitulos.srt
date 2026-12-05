@@ -1,0 +1,59 @@
+1
+00:00:00,000 --> 00:00:06,000
+Proyecto final · Robots Móviles 2027-1 · FI-UNAM
+
+2
+00:00:06,000 --> 00:00:20,000
+Arquitectura: Whisper transcribe la voz, el intérprete identifica la orden y Piper sintetiza la respuesta.
+
+3
+00:00:20,000 --> 00:00:35,000
+Se lanzan la simulación, la localización (AMCL), A*, pure pursuit, la IK, YOLO y los nodos de voz.
+
+4
+00:00:35,000 --> 00:00:55,000
+Habilidad 1 · Contestar preguntas: el robot responde sobre sí mismo usando su base de conocimiento.
+
+5
+00:00:55,000 --> 00:01:15,000
+Ruta planeada: se llama al servicio de A* y se muestra la ruta en RViz con su longitud en metros.
+
+6
+00:01:15,000 --> 00:01:35,000
+Habilidad 2 · Navegar: A* (rojo) calcula la ruta en el mapa de costos y se suaviza por descenso del gradiente (verde).
+
+7
+00:01:35,000 --> 00:02:00,000
+Pure pursuit sigue la ruta y AMCL localiza al robot. El video está acelerado ×4.
+
+8
+00:02:00,000 --> 00:02:20,000
+Habilidad 3 · Reconocer objetos: YOLO detecta los objetos en la imagen y la nube de puntos da su posición 3D.
+
+9
+00:02:20,000 --> 00:02:40,000
+Búsqueda de un objeto específico: se marca con una caja en la imagen y una esfera en RViz.
+
+10
+00:02:40,000 --> 00:03:05,000
+Habilidad 4 · Manipulador: la posición del objeto se transforma a la base del brazo y la IK (Newton-Raphson) calcula las articulaciones.
+
+11
+00:03:05,000 --> 00:03:25,000
+Poses predefinidas del xArm6 enviadas al controlador de trayectorias.
+
+12
+00:03:25,000 --> 00:04:00,000
+Orden compuesta: el intérprete separa la frase en dos tareas y las ejecuta en orden.
+
+13
+00:04:00,000 --> 00:04:40,000
+Órdenes imposibles o desconocidas: el robot no se mueve y explica con voz por qué no puede hacerlo.
+
+14
+00:04:40,000 --> 00:04:55,000
+Preguntas sobre su estado: posición en el mapa (TF map → base_link) y último objeto visto.
+
+15
+00:04:55,000 --> 00:05:05,000
+Navegación · Reconocimiento · Manipulación · Preguntas · Todo por voz en lenguaje natural.

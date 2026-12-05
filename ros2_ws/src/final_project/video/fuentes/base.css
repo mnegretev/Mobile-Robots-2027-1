@@ -1,0 +1,5 @@
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1920px;height:1080px;background:#0b1220;color:#e8eefc;font-family:'Inter','DejaVu Sans',sans-serif;overflow:hidden;position:relative}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#1a2640 1px,transparent 1px),linear-gradient(90deg,#1a2640 1px,transparent 1px);background-size:60px 60px;opacity:.55}
+.accent{color:#ffb020}
+.mono{font-family:'DejaVu Sans Mono',monospace}

@@ -1,0 +1,211 @@
+# =====================================================================
+#  Base de conocimiento del robot (proyecto final, Robots Móviles 2027-1)
+# =====================================================================
+#  - locations: lugares a los que puede navegar (marco 'map', metros/radianes).
+#      Las coordenadas son APROXIMADAS a partir de house.world.
+#      Verifícalas: lleva el robot con la GUI al lugar y di
+#      "guarda este lugar como cocina" (se guarda en ~/.ros/final_project_locations.yaml
+#      y sobrescribe estos valores), o usa "2D Goal Pose" en RViz y lee /goal_pose.
+#      Evita yaw = ±3.14 exacto (pure_pursuit compara el ángulo sin envolverlo).
+#  - objects: objetos que puede reconocer. 'yolo' son las etiquetas que regresa
+#      tu nodo obj_recognizer (COCO por defecto: cup, bottle, chair...). Se prueban en orden.
+#  - arm_poses: posiciones articulares [joint1..joint6] en radianes del xArm6.
+#  - impossible: acciones que el robot sabe que NO puede hacer y por qué.
+# =====================================================================
+
+robot_name: "Lira"
+creator: "el equipo de Robots Móviles de la Facultad de Ingeniería de la UNAM"
+
+locations:
+  inicio:
+    name: "el punto de inicio"
+    x: 0.0
+    y: 0.0
+    yaw: 0.0
+    aliases: ["punto de inicio", "origen", "posicion inicial", "donde empezaste", "la base"]
+  sala:
+    name: "la sala"
+    x: 1.2
+    y: -0.4
+    yaw: -1.57
+    aliases: ["sala", "la sala", "sillon", "sofa", "estancia", "television", "tele"]
+  cocina:
+    name: "la cocina"
+    x: 7.6
+    y: -1.9
+    yaw: 0.0
+    aliases: ["cocina", "refrigerador", "estufa", "refri"]
+  mesa_cocina:
+    name: "la mesa de la cocina"
+    x: 6.6
+    y: -0.6
+    yaw: 1.57
+    aliases: ["mesa de la cocina", "comedor", "mesa del comedor", "mesa grande"]
+  zapatera:
+    name: "la zapatera"
+    x: 4.3
+    y: -4.1
+    yaw: -1.57
+    aliases: ["zapatera", "repisa", "mueble de zapatos", "estante", "librero"]
+  entrada:
+    name: "la entrada"
+    x: 6.0
+    y: -4.3
+    yaw: -1.57
+    aliases: ["entrada", "puerta", "puerta principal", "salida", "recibidor"]
+  balcon:
+    name: "el balcón"
+    x: -0.55
+    y: 3.1
+    yaw: 1.57
+    aliases: ["balcon", "mesa del balcon", "terraza", "mesita"]
+  recamara:
+    name: "la recámara"
+    x: -5.0
+    y: 0.3
+    yaw: 1.57
+    aliases: ["recamara", "cuarto", "dormitorio", "habitacion", "cama"]
+  gimnasio:
+    name: "el gimnasio"
+    x: 2.6
+    y: 2.0
+    yaw: 0.8
+    aliases: ["gimnasio", "gym", "pesas", "caminadora"]
+
+objects:
+  lata:
+    name: "la lata de refresco"
+    yolo: ["coke_can", "can", "bottle", "cup"]
+    location: zapatera
+    aliases: ["lata", "lata de refresco", "refresco", "coca", "coca cola", "soda"]
+  lata_verde:
+    name: "la lata verde"
+    yolo: ["coke_green", "green_can", "bottle", "cup"]
+    location: zapatera
+    aliases: ["lata verde", "refresco verde"]
+  taza:
+    name: "la taza"
+    yolo: ["coffee_mug", "mug", "cup"]
+    location: zapatera
+    aliases: ["taza", "taza de cafe", "tarro"]
+  mostaza:
+    name: "la mostaza"
+    yolo: ["mustard", "bottle"]
+    location: mesa_cocina
+    aliases: ["mostaza", "botella de mostaza", "botella", "bote"]
+  galletas:
+    name: "la caja de galletas"
+    yolo: ["cheezit", "cracker_box", "box", "book"]
+    location: mesa_cocina
+    aliases: ["galletas", "caja de galletas", "cheez it", "caja"]
+  leche:
+    name: "el vaso de leche"
+    yolo: ["milk_cup", "milk", "cup", "bottle"]
+    location: balcon
+    aliases: ["leche", "vaso de leche", "vaso", "envase de leche"]
+  chocolate:
+    name: "el chocolate en polvo"
+    yolo: ["nesquik", "chocolate", "bottle"]
+    location: sala
+    aliases: ["chocolate", "chocolate en polvo", "nesquik", "nesquick", "lata de chocolate"]
+  silla:
+    name: "la silla"
+    yolo: ["chair"]
+    location: mesa_cocina
+    aliases: ["silla", "sillas"]
+  sillon:
+    name: "el sillón"
+    yolo: ["couch"]
+    location: sala
+    aliases: ["sofa", "sillon", "el sillon"]
+  television:
+    name: "la televisión"
+    yolo: ["tv", "tvmonitor"]
+    location: sala
+    aliases: ["television", "tele", "pantalla", "tv"]
+  refrigerador:
+    name: "el refrigerador"
+    yolo: ["refrigerator"]
+    location: cocina
+    aliases: ["refrigerador", "refri", "nevera"]
+  pelota:
+    name: "la pelota"
+    yolo: ["sports ball", "ball"]
+    location: gimnasio
+    aliases: ["pelota", "balon", "bola"]
+  cama:
+    name: "la cama"
+    yolo: ["bed"]
+    location: recamara
+    aliases: ["cama"]
+  florero:
+    name: "el florero"
+    yolo: ["vase"]
+    location: zapatera
+    aliases: ["florero", "jarron"]
+
+# Posiciones del brazo [joint1, joint2, joint3, joint4, joint5, joint6]
+# 'navegacion' es la misma pose del botón "Navigate" de la GUI y se usa para ver con la cámara.
+arm_poses:
+  navegacion:
+    name: "a la posición de navegación"
+    q: [0.00, -1.66, -0.72, 0.00, 1.17, 0.00]
+    aliases: ["navegacion", "posicion de navegacion", "baja", "abajo", "recoge el brazo", "guarda el brazo", "dobla"]
+  inicio:
+    name: "a la posición inicial"
+    q: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    aliases: ["home", "posicion inicial", "posicion cero", "inicio"]
+  arriba:
+    name: "hacia arriba"
+    q: [0.0, -0.3, -1.6, 0.0, 0.3, 0.0]
+    aliases: ["arriba", "levanta", "sube", "alto"]
+  frente:
+    name: "al frente"
+    q: [0.0, 0.6, -0.6, 0.0, 0.0, 0.0]
+    aliases: ["al frente", "enfrente", "adelante", "extiende", "estira"]
+  izquierda:
+    name: "a la izquierda"
+    q: [1.2, 0.3, -0.8, 0.0, 0.5, 0.0]
+    aliases: ["izquierda", "a la izquierda"]
+  derecha:
+    name: "a la derecha"
+    q: [-1.2, 0.3, -0.8, 0.0, 0.5, 0.0]
+    aliases: ["derecha", "a la derecha"]
+
+# Secuencia para "saluda"
+wave_sequence:
+  - [0.0, -0.3, -1.6, 0.0,  0.3,  0.0]
+  - [0.0, -0.3, -1.6, 0.0,  0.3,  0.8]
+  - [0.0, -0.3, -1.6, 0.0,  0.3, -0.8]
+  - [0.0, -0.3, -1.6, 0.0,  0.3,  0.8]
+  - [0.0, -0.3, -1.6, 0.0,  0.3, -0.8]
+  - [0.0, -0.3, -1.6, 0.0,  0.3,  0.0]
+
+# Orientaciones [roll, pitch, yaw] que se prueban al resolver la IK para acercar
+# la mano a un objeto. Se usa la primera que tenga solución.
+# yaw "auto" = apuntar hacia el objeto desde la base del brazo.
+reach_orientations:
+  - [0.0, 1.5708, "auto"]
+  - [3.1416, 0.0, "auto"]
+  - [0.0, 0.7854, "auto"]
+  - [0.0, 0.0, "auto"]
+
+impossible:
+  - patterns: ["vuela", "volar", "vuelas", "elevate"]
+    reply: "No puedo volar. Soy un robot con base diferencial y me muevo con ruedas sobre el piso."
+  - patterns: ["salta", "saltar", "brinca", "brincar"]
+    reply: "No puedo saltar, mis ruedas no se despegan del piso."
+  - patterns: ["sube las escaleras", "subir las escaleras", "escaleras", "segundo piso", "planta alta"]
+    reply: "No puedo subir escaleras con ruedas, y además esta casa solo tiene un piso en mi mapa."
+  - patterns: ["abre la puerta", "abrir la puerta", "cierra la puerta", "abre el refrigerador", "abre la ventana"]
+    reply: "No puedo abrir puertas. Mi brazo no tiene la fuerza ni el control de fuerza necesarios para eso."
+  - patterns: ["levanta la mesa", "carga la mesa", "levanta el sofa", "carga el sofa", "levanta la cama", "mueve la cama", "carga el refrigerador", "levanta el refrigerador"]
+    reply: "Eso es demasiado pesado. Mi brazo puede cargar menos de cinco kilogramos."
+  - patterns: ["cocina algo", "cocinar", "prepara la comida", "preparame", "haz de comer", "hazme un", "hazme una"]
+    reply: "No sé cocinar. Puedo ir a la cocina y buscar ingredientes, pero no prepararlos."
+  - patterns: ["nadar", "nada en", "metete al agua", "lava los platos", "lavar los platos"]
+    reply: "No puedo hacer eso. Mis circuitos no son a prueba de agua."
+  - patterns: ["sal de la casa", "ve a la calle", "ve al parque", "ve a la tienda", "ve al supermercado", "sal a la calle"]
+    reply: "No puedo salir de la casa porque mi mapa solo incluye este departamento."
+  - patterns: ["baila", "bailar", "canta", "cantar"]
+    reply: "No tengo esa habilidad, pero puedo saludarte con el brazo si me lo pides."
